@@ -1,0 +1,32 @@
+name: Warpgate
+tags:
+  - 安全
+title: 透明的 SSH / HTTPS / 数据库堡垒机
+description: 无需客户端的 SSH、HTTPS、Kubernetes、MySQL、PostgreSQL 堡垒机，支持会话录像与审计
+additionalProperties:
+  key: warpgate
+  name: Warpgate
+  tags:
+    - Security
+  shortDescZh: 无需客户端的 SSH、HTTPS、MySQL、PostgreSQL 堡垒机
+  shortDescEn: Transparent SSH, HTTPS, MySQL and PostgreSQL bastion host
+  description:
+    en: Transparent SSH, HTTPS, Kubernetes, MySQL and PostgreSQL bastion host / PAM that needs no client-side software
+    zh: 无需客户端软件的透明 SSH、HTTPS、Kubernetes、MySQL、PostgreSQL 堡垒机 / PAM
+    zh-Hant: 無需客戶端軟體的透明 SSH、HTTPS、Kubernetes、MySQL、PostgreSQL 堡壘機 / PAM
+    ja: クライアントソフト不要の透過型 SSH・HTTPS・Kubernetes・MySQL・PostgreSQL 踏み台サーバー / PAM
+    ko: 클라이언트 소프트웨어가 필요 없는 투명한 SSH·HTTPS·Kubernetes·MySQL·PostgreSQL 배스천 호스트 / PAM
+    ms: Hos bastion SSH, HTTPS, Kubernetes, MySQL dan PostgreSQL telus tanpa perisian klien
+    pt-br: Bastion host transparente para SSH, HTTPS, Kubernetes, MySQL e PostgreSQL, sem software no cliente
+    ru: Прозрачный бастион-хост для SSH, HTTPS, Kubernetes, MySQL и PostgreSQL без клиентского ПО
+  type: tool
+  crossVersionUpdate: true
+  limit: 0
+  recommend: 0
+  website: https://warpgate.null.page
+  github: https://github.com/warp-tech/warpgate
+  document: https://warpgate.null.page/getting-started-on-docker/
+  architectures:
+    - amd64
+    - arm64
+  memoryRequired: 256

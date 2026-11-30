@@ -1,0 +1,84 @@
+additionalProperties:
+  formFields:
+    - default: 3080
+      edit: true
+      envKey: PANEL_APP_PORT_HTTP
+      labelEn: Web / Proxy Port
+      labelZh: Web / 代理端口
+      label:
+        en: Web / Proxy Port
+        zh: Web / 代理端口
+        ko: 웹 / 프록시 포트
+      required: true
+      rule: paramPort
+      type: number
+    - default: ""
+      edit: false
+      envKey: TELEPORT_PUBLIC_ADDR
+      labelEn: Public domain (e.g. teleport.example.com)
+      labelZh: 公网域名 (例如 teleport.example.com)
+      label:
+        en: Public domain (e.g. teleport.example.com)
+        zh: 公网域名 (例如 teleport.example.com)
+        ko: "공개 도메인 (예: teleport.example.com)"
+      required: true
+      type: text
+    - default: 443
+      edit: false
+      envKey: TELEPORT_PUBLIC_PORT
+      labelEn: Public port clients connect to
+      labelZh: 客户端访问的公网端口
+      label:
+        en: Public port clients connect to
+        zh: 客户端访问的公网端口
+        ko: 클라이언트가 접속할 공개 포트
+      required: true
+      rule: paramPort
+      type: number
+    - default: selfsigned
+      edit: false
+      envKey: TELEPORT_TLS_MODE
+      labelEn: TLS mode
+      labelZh: TLS 模式
+      label:
+        en: TLS mode
+        zh: TLS 模式
+        ko: TLS 모드
+      required: true
+      type: select
+      values:
+        - label: Self-signed / behind reverse proxy
+          value: selfsigned
+        - label: "ACME (Let's Encrypt, needs public port 443)"
+          value: acme
+    - default: ""
+      edit: false
+      envKey: TELEPORT_ACME_EMAIL
+      labelEn: ACME email (ACME mode only)
+      labelZh: ACME 邮箱 (仅 ACME 模式)
+      label:
+        en: ACME email (ACME mode only)
+        zh: ACME 邮箱 (仅 ACME 模式)
+        ko: ACME 이메일 (ACME 모드에서만)
+      required: false
+      type: text
+    - default: INFO
+      edit: true
+      envKey: TELEPORT_LOG_LEVEL
+      labelEn: Log level
+      labelZh: 日志级别
+      label:
+        en: Log level
+        zh: 日志级别
+        ko: 로그 레벨
+      required: true
+      type: select
+      values:
+        - label: INFO
+          value: INFO
+        - label: DEBUG
+          value: DEBUG
+        - label: WARN
+          value: WARN
+        - label: ERROR
+          value: ERROR

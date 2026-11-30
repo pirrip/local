@@ -1,0 +1,125 @@
+additionalProperties:
+  formFields:
+    - default: 8888
+      edit: true
+      envKey: PANEL_APP_PORT_HTTP
+      labelEn: Web UI port (HTTPS)
+      labelZh: Web 管理端口 (HTTPS)
+      label:
+        en: Web UI port (HTTPS)
+        zh: Web 管理端口 (HTTPS)
+        zh-Hant: Web 管理埠 (HTTPS)
+        ja: Web UI ポート (HTTPS)
+        ko: 웹 UI 포트 (HTTPS)
+        ms: Port UI Web (HTTPS)
+        pt-br: Porta da interface web (HTTPS)
+        ru: Порт веб-интерфейса (HTTPS)
+      required: true
+      rule: paramPort
+      type: number
+    - default: 2222
+      edit: true
+      envKey: PANEL_APP_PORT_SSH
+      labelEn: SSH port
+      labelZh: SSH 端口
+      label:
+        en: SSH port
+        zh: SSH 端口
+        zh-Hant: SSH 埠
+        ja: SSH ポート
+        ko: SSH 포트
+        ms: Port SSH
+        pt-br: Porta SSH
+        ru: Порт SSH
+      required: true
+      rule: paramPort
+      type: number
+    - default: 33306
+      edit: true
+      envKey: PANEL_APP_PORT_MYSQL
+      labelEn: MySQL proxy port
+      labelZh: MySQL 代理端口
+      label:
+        en: MySQL proxy port
+        zh: MySQL 代理端口
+        zh-Hant: MySQL 代理埠
+        ja: MySQL プロキシポート
+        ko: MySQL 프록시 포트
+        ms: Port proksi MySQL
+        pt-br: Porta do proxy MySQL
+        ru: Порт прокси MySQL
+      required: true
+      rule: paramPort
+      type: number
+    - default: 55432
+      edit: true
+      envKey: PANEL_APP_PORT_POSTGRES
+      labelEn: PostgreSQL proxy port
+      labelZh: PostgreSQL 代理端口
+      label:
+        en: PostgreSQL proxy port
+        zh: PostgreSQL 代理端口
+        zh-Hant: PostgreSQL 代理埠
+        ja: PostgreSQL プロキシポート
+        ko: PostgreSQL 프록시 포트
+        ms: Port proksi PostgreSQL
+        pt-br: Porta do proxy PostgreSQL
+        ru: Порт прокси PostgreSQL
+      required: true
+      rule: paramPort
+      type: number
+    - default: ""
+      edit: false
+      envKey: WARPGATE_ADMIN_PASSWORD
+      labelEn: Admin password (user "admin", used only on first install)
+      labelZh: 管理员密码（用户名 admin，仅首次安装时生效）
+      label:
+        en: Admin password (user "admin", used only on first install)
+        zh: 管理员密码（用户名 admin，仅首次安装时生效）
+        zh-Hant: 管理員密碼（使用者 admin，僅首次安裝時生效）
+        ja: 管理者パスワード（ユーザー admin、初回インストール時のみ有効）
+        ko: 관리자 비밀번호 (사용자 admin, 최초 설치 시에만 적용)
+        ms: Kata laluan admin (pengguna admin, hanya semasa pemasangan pertama)
+        pt-br: Senha do admin (usuário admin, usada só na primeira instalação)
+        ru: Пароль администратора (пользователь admin, только при первой установке)
+      random: true
+      required: true
+      rule: paramComplexity
+      type: password
+    - default: ""
+      edit: false
+      envKey: WARPGATE_EXTERNAL_HOST
+      labelEn: External host (domain or IP, no scheme/port, optional)
+      labelZh: 外部访问地址（域名或 IP，不含协议和端口，可选）
+      label:
+        en: External host (domain or IP, no scheme/port, optional)
+        zh: 外部访问地址（域名或 IP，不含协议和端口，可选）
+        zh-Hant: 外部存取位址（網域或 IP，不含協定與埠，可選）
+        ja: 外部ホスト（ドメインまたは IP、スキーム・ポートなし、任意）
+        ko: 외부 호스트 (도메인 또는 IP, 스킴·포트 제외, 선택)
+        ms: Hos luaran (domain atau IP, tanpa skema/port, pilihan)
+        pt-br: Host externo (domínio ou IP, sem esquema/porta, opcional)
+        ru: Внешний хост (домен или IP, без схемы и порта, необязательно)
+      required: false
+      type: text
+    - default: "true"
+      edit: false
+      envKey: WARPGATE_RECORD_SESSIONS
+      labelEn: Record sessions
+      labelZh: 会话录像
+      label:
+        en: Record sessions
+        zh: 会话录像
+        zh-Hant: 會話錄影
+        ja: セッションを録画
+        ko: 세션 녹화
+        ms: Rakam sesi
+        pt-br: Gravar sessões
+        ru: Запись сессий
+      required: true
+      type: select
+      values:
+        - label: "Yes"
+          value: "true"
+        - label: "No"
+          value: "false"

@@ -1,0 +1,20 @@
+services:
+  warpgate:
+    image: ghcr.io/warp-tech/warpgate:0.30.6
+    container_name: ${CONTAINER_NAME}
+    restart: always
+    networks:
+      - 1panel-network
+    ports:
+      - "${PANEL_APP_PORT_HTTP}:8888"
+      - "${PANEL_APP_PORT_SSH}:2222"
+      - "${PANEL_APP_PORT_MYSQL}:33306"
+      - "${PANEL_APP_PORT_POSTGRES}:55432"
+    volumes:
+      - ./data:/data
+    labels:
+      createdBy: "Apps"
+
+networks:
+  1panel-network:
+    external: true

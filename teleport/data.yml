@@ -1,0 +1,29 @@
+name: Teleport
+tags:
+  - 安全
+  - 运维
+title: 基础设施统一访问平台 (SSH / K8s / DB / App / Desktop)
+description: 基础设施统一访问平台
+additionalProperties:
+  key: teleport
+  name: Teleport
+  tags:
+    - Security
+    - Tool
+  shortDescZh: 基于证书的 SSH、Kubernetes、数据库、应用与桌面统一访问平台
+  shortDescEn: Certificate-based unified access to SSH, Kubernetes, databases, apps and desktops
+  description:
+    en: Teleport provides secure, identity-based access to SSH servers, Kubernetes clusters, databases, web apps and Windows desktops, with audit logs and session recording.
+    zh: Teleport 为 SSH 服务器、Kubernetes 集群、数据库、Web 应用和 Windows 桌面提供基于身份的安全访问，并支持审计日志与会话录制。
+    ko: Teleport는 SSH 서버, Kubernetes 클러스터, 데이터베이스, 웹 앱, Windows 데스크톱에 대한 인증서 기반 통합 접근을 제공하며 감사 로그와 세션 녹화를 지원합니다.
+  type: tool
+  crossVersionUpdate: true
+  limit: 1
+  recommend: 0
+  website: https://goteleport.com/
+  github: https://github.com/gravitational/teleport
+  document: https://goteleport.com/docs/
+  architectures:
+    - amd64
+    - arm64
+  memoryRequired: 1024
