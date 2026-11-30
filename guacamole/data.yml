@@ -1,0 +1,29 @@
+name: Guacamole
+tags:
+  - 运维
+  - 实用工具
+title: 无客户端远程桌面网关 (RDP / VNC / SSH / Telnet)
+description: 无客户端远程桌面网关
+additionalProperties:
+  key: guacamole
+  name: Guacamole
+  tags:
+    - Tool
+    - DevOps
+  shortDescZh: 基于浏览器的无客户端远程桌面网关，支持 RDP、VNC、SSH
+  shortDescEn: Clientless browser-based remote desktop gateway for RDP, VNC and SSH
+  description:
+    en: Apache Guacamole is a clientless remote desktop gateway. It supports RDP, VNC, SSH, Telnet and Kubernetes, all through an HTML5 web browser with no plugins.
+    zh: Apache Guacamole 是一款无客户端远程桌面网关，通过 HTML5 浏览器即可访问 RDP、VNC、SSH、Telnet 与 Kubernetes，无需安装插件。
+    ko: Apache Guacamole은 클라이언트 설치 없이 웹 브라우저(HTML5)만으로 RDP, VNC, SSH, Telnet, Kubernetes에 접속할 수 있는 원격 데스크톱 게이트웨이입니다.
+  type: tool
+  crossVersionUpdate: true
+  limit: 0
+  recommend: 0
+  website: https://guacamole.apache.org/
+  github: https://github.com/apache/guacamole-client
+  document: https://guacamole.apache.org/doc/gug/
+  architectures:
+    - amd64
+    - arm64
+  memoryRequired: 1024

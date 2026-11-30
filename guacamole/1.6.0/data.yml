@@ -1,0 +1,51 @@
+additionalProperties:
+  formFields:
+    - default: 8080
+      edit: true
+      envKey: PANEL_APP_PORT_HTTP
+      labelEn: Web Port
+      labelZh: Web 端口
+      label:
+        en: Web Port
+        zh: Web 端口
+        ko: 웹 포트
+      required: true
+      rule: paramPort
+      type: number
+    - default: guacamole_db
+      edit: false
+      envKey: PANEL_DB_NAME
+      labelEn: Database name
+      labelZh: 数据库名
+      label:
+        en: Database name
+        zh: 数据库名
+        ko: 데이터베이스 이름
+      required: true
+      rule: paramCommon
+      type: text
+    - default: guacamole_user
+      edit: false
+      envKey: PANEL_DB_USER
+      labelEn: Database user
+      labelZh: 数据库用户
+      label:
+        en: Database user
+        zh: 数据库用户
+        ko: 데이터베이스 사용자
+      required: true
+      rule: paramCommon
+      type: text
+    - default: guacamole
+      edit: false
+      envKey: PANEL_DB_USER_PASSWORD
+      labelEn: Database password
+      labelZh: 数据库密码
+      label:
+        en: Database password
+        zh: 数据库密码
+        ko: 데이터베이스 비밀번호
+      random: true
+      required: true
+      rule: paramComplexity
+      type: password

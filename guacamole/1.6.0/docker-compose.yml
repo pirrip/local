@@ -1,0 +1,92 @@
+services:
+  initdb:
+    image: guacamole/guacamole:1.6.0
+    container_name: ${CONTAINER_NAME}-initdb
+    restart: "no"
+    user: root
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        if [ ! -s /initdb/initdb.sql ]; then
+          /opt/guacamole/bin/initdb.sh --postgresql > /initdb/initdb.sql
+          echo "initdb.sql generated"
+        else
+          echo "initdb.sql exists, skip"
+        fi
+    volumes:
+      - ./data/initdb:/initdb
+    networks:
+      - internal
+    labels:
+      createdBy: "Apps"
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: ${CONTAINER_NAME}-db
+    restart: always
+    depends_on:
+      initdb:
+        condition: service_completed_successfully
+    environment:
+      POSTGRES_DB: ${PANEL_DB_NAME}
+      POSTGRES_USER: ${PANEL_DB_USER}
+      POSTGRES_PASSWORD: ${PANEL_DB_USER_PASSWORD}
+    volumes:
+      - ./data/postgres:/var/lib/postgresql/data
+      - ./data/initdb:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${PANEL_DB_USER} -d ${PANEL_DB_NAME}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    networks:
+      - internal
+    labels:
+      createdBy: "Apps"
+
+  guacd:
+    image: guacamole/guacd:1.6.0
+    container_name: ${CONTAINER_NAME}-guacd
+    restart: always
+    volumes:
+      - ./data/drive:/drive
+      - ./data/record:/record
+    networks:
+      - internal
+    labels:
+      createdBy: "Apps"
+
+  guacamole:
+    image: guacamole/guacamole:1.6.0
+    container_name: ${CONTAINER_NAME}
+    restart: always
+    depends_on:
+      guacd:
+        condition: service_started
+      postgres:
+        condition: service_healthy
+    ports:
+      - ${PANEL_APP_PORT_HTTP}:8080
+    environment:
+      GUACD_HOSTNAME: ${CONTAINER_NAME}-guacd
+      GUACD_PORT: 4822
+      POSTGRESQL_HOSTNAME: ${CONTAINER_NAME}-db
+      POSTGRESQL_PORT: 5432
+      POSTGRESQL_DATABASE: ${PANEL_DB_NAME}
+      POSTGRESQL_USER: ${PANEL_DB_USER}
+      POSTGRESQL_PASSWORD: ${PANEL_DB_USER_PASSWORD}
+      WEBAPP_CONTEXT: ROOT
+      REMOTE_IP_VALVE_ENABLED: "true"
+    volumes:
+      - ./data/record:/record
+    networks:
+      - internal
+      - 1panel-network
+    labels:
+      createdBy: "Apps"
+
+networks:
+  internal:
+    driver: bridge
+  1panel-network:
+    external: true
