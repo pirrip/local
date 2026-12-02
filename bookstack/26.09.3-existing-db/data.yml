@@ -1,0 +1,138 @@
+additionalProperties:
+    formFields:
+        - default: mysql
+          edit: true
+          envKey: DB_HOST
+          labelEn: Database Host
+          labelZh: 数据库地址
+          label:
+            en: Database Host
+            ko: DB 호스트
+            zh: 数据库地址
+          description:
+            en: 'Host of the existing MySQL/MariaDB. For a DB installed by 1Panel, use its container name (e.g. 1Panel-mysql-xxxx)'
+            ko: '기존 MySQL/MariaDB 주소. 1Panel로 설치한 DB라면 컨테이너 이름(예: 1Panel-mysql-xxxx)을 입력'
+            zh: '已有 MySQL/MariaDB 的地址。1Panel 安装的数据库请填写容器名（如 1Panel-mysql-xxxx）'
+          required: true
+          type: text
+        - default: 3306
+          edit: true
+          envKey: DB_PORT
+          labelEn: Database Port
+          labelZh: 数据库端口
+          label:
+            en: Database Port
+            ko: DB 포트
+            zh: 数据库端口
+          required: true
+          rule: paramPort
+          type: number
+        - default: bookstack
+          edit: true
+          envKey: DB_NAME
+          labelEn: Database Name
+          labelZh: 数据库名
+          label:
+            en: Database Name
+            ko: DB 이름
+            zh: 数据库名
+          description:
+            en: 'Must already exist: an empty database or an existing BookStack database'
+            ko: '이미 존재하는 DB여야 합니다 (빈 DB 또는 기존 BookStack DB)'
+            zh: '数据库需已存在（空库或已有的 BookStack 数据库）'
+          required: true
+          rule: paramCommon
+          type: text
+        - default: bookstack
+          edit: true
+          envKey: DB_USER
+          labelEn: Database User
+          labelZh: 数据库用户
+          label:
+            en: Database User
+            ko: DB 사용자
+            zh: 数据库用户
+          required: true
+          type: text
+        - default: ""
+          edit: true
+          envKey: DB_PASSWORD
+          labelEn: Database Password
+          labelZh: 数据库密码
+          label:
+            en: Database Password
+            ko: DB 비밀번호
+            zh: 数据库密码
+          required: true
+          type: password
+        - default: 6875
+          edit: true
+          envKey: PANEL_APP_PORT_HTTP
+          labelEn: Port
+          labelZh: 端口
+          label:
+            en: Port
+            es-es: Puerto
+            fa: 'پورت'
+            ja: ポート
+            ms: Port
+            pt-br: Porta
+            ru: Порт
+            ko: 포트
+            zh: 端口
+            zh-Hant: 埠
+            tr: Bağlantı Noktası
+          required: true
+          rule: paramPort
+          type: number
+        - default: http://127.0.0.1:6875
+          edit: true
+          envKey: APP_URL
+          labelEn: External URL
+          labelZh: 外部访问地址
+          label:
+            en: External URL
+            es-es: URL externa
+            fa: 'آدرس خارجی'
+            ja: 外部 URL
+            ms: URL Luaran
+            pt-br: URL externa
+            ru: Внешний URL
+            ko: 외부 접속 URL
+            zh: 外部访问地址
+            zh-Hant: 外部訪問地址
+            tr: Harici URL
+          description:
+            en: The exact URL used to access BookStack (no trailing slash), e.g. https://wiki.example.com
+            es-es: La URL exacta para acceder a BookStack (sin barra final), p. ej. https://wiki.example.com
+            fa: 'آدرس دقیق دسترسی به BookStack (بدون اسلش پایانی)، مثلاً https://wiki.example.com'
+            ja: BookStack にアクセスする正確な URL（末尾スラッシュなし）。例：https://wiki.example.com
+            ms: URL tepat untuk mengakses BookStack (tanpa garis miring di hujung), cth. https://wiki.example.com
+            pt-br: A URL exata para acessar o BookStack (sem barra final), ex. https://wiki.example.com
+            ru: Точный URL для доступа к BookStack (без завершающего слеша), например https://wiki.example.com
+            ko: BookStack에 접속할 정확한 주소(끝에 / 없이). 예) https://wiki.example.com — 리버스 프록시/도메인 사용 시 그 주소로 입력
+            zh: 访问 BookStack 的完整地址（末尾不要带 /），如 https://wiki.example.com
+            zh-Hant: 訪問 BookStack 的完整地址（末尾不要帶 /），如 https://wiki.example.com
+            tr: BookStack'e erişmek için kullanılan tam URL (sonda / olmadan), ör. https://wiki.example.com
+          required: true
+          rule: paramExtUrl
+          type: text
+        - default: Asia/Seoul
+          edit: true
+          envKey: TIME_ZONE
+          labelEn: Time zone
+          labelZh: 时区
+          label:
+            en: Time zone
+            es-es: Zona horaria
+            fa: 'منطقه زمانی'
+            ja: タイムゾーン
+            ms: Zon masa
+            pt-br: Fuso horário
+            ru: Часовой пояс
+            ko: 시간대
+            zh: 时区
+            zh-Hant: 時區
+            tr: Saat Dilimi
+          required: true
+          type: text
