@@ -1,0 +1,34 @@
+name: BookStack
+tags:
+    - 建站
+title: 简单易用的开源知识库与文档管理平台
+description: 简单易用的开源知识库与文档管理平台
+additionalProperties:
+    key: bookstack
+    name: BookStack
+    tags:
+        - Website
+    shortDescZh: 简单易用的开源知识库与文档管理平台
+    shortDescEn: A simple, self-hosted, easy-to-use platform for organising and storing information
+    type: website
+    crossVersionUpdate: true
+    limit: 0
+    recommend: 0
+    website: https://www.bookstackapp.com/
+    github: https://github.com/BookStackApp/BookStack
+    document: https://www.bookstackapp.com/docs/
+    description:
+        en: A simple, self-hosted, easy-to-use platform for organising and storing information
+        es-es: Plataforma autoalojada, simple y fácil de usar para organizar y almacenar información
+        fa: 'پلتفرمی ساده و خودمیزبان برای سازماندهی و ذخیره اطلاعات'
+        zh: 简单易用的开源知识库与文档管理平台
+        zh-Hant: 簡單易用的開源知識庫與文件管理平台
+        ja: 情報を整理・保存するためのシンプルなセルフホスト型プラットフォーム
+        ms: Platform hos sendiri yang ringkas dan mudah digunakan untuk menyusun dan menyimpan maklumat
+        pt-br: Uma plataforma auto-hospedada, simples e fácil de usar para organizar e armazenar informações
+        ru: Простая самостоятельно размещаемая платформа для организации и хранения информации
+        ko: 정보를 정리하고 저장하기 위한 간단하고 사용하기 쉬운 셀프 호스팅 위키 플랫폼
+        tr: Bilgileri düzenlemek ve saklamak için basit, kendi kendine barındırılan bir platform
+    architectures:
+      - amd64
+      - arm64
