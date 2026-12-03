@@ -1,0 +1,35 @@
+name: Passbolt
+tags:
+  - 实用工具
+title: "开源的团队密码管理器"
+description: "开源的团队密码管理器"
+additionalProperties:
+  key: passbolt
+  name: Passbolt
+  tags:
+    - Tool
+  shortDescZh: "开源的团队密码管理器"
+  shortDescEn: "Open-source password manager for teams"
+  description:
+    en: "Open-source, OpenPGP-based password manager built for teams"
+    es-es: "Gestor de contraseñas de código abierto para equipos, basado en OpenPGP"
+    fa: "مدیر رمز عبور متن‌باز تیمی مبتنی بر OpenPGP"
+    ja: "OpenPGP ベースのチーム向けオープンソースパスワードマネージャー"
+    ms: "Pengurus kata laluan sumber terbuka untuk pasukan, berasaskan OpenPGP"
+    pt-br: "Gerenciador de senhas de código aberto para equipes, baseado em OpenPGP"
+    ru: "Менеджер паролей с открытым исходным кодом для команд на базе OpenPGP"
+    ko: "OpenPGP 기반의 팀용 오픈 소스 비밀번호 관리자"
+    zh-Hant: "基於 OpenPGP 的開源團隊密碼管理器"
+    zh: "基于 OpenPGP 的开源团队密码管理器"
+    tr: "Ekipler için OpenPGP tabanlı açık kaynaklı parola yöneticisi"
+  type: website
+  crossVersionUpdate: true
+  limit: 0
+  recommend: 0
+  batchInstallSupport: false
+  website: https://www.passbolt.com/
+  github: https://github.com/passbolt/passbolt_api
+  document: https://www.passbolt.com/docs/hosting/install/ce/docker/
+  architectures:
+    - amd64
+    - arm64

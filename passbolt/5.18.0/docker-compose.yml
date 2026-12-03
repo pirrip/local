@@ -1,0 +1,34 @@
+services:
+  passbolt:
+    image: passbolt/passbolt:5.18.0-1-ce
+    container_name: "${CONTAINER_NAME}"
+    restart: always
+    networks:
+      - 1panel-network
+    ports:
+      - "${PANEL_APP_PORT_HTTP}:80"
+      - "${PANEL_APP_PORT_HTTPS}:443"
+    env_file:
+      - ./config.env
+    environment:
+      APP_FULL_BASE_URL: "${APP_URL}"
+      DATASOURCES_DEFAULT_HOST: "${PANEL_DB_HOST}"
+      DATASOURCES_DEFAULT_PORT: "${PANEL_DB_PORT}"
+      DATASOURCES_DEFAULT_DATABASE: "${PANEL_DB_NAME}"
+      DATASOURCES_DEFAULT_USERNAME: "${PANEL_DB_USER}"
+      DATASOURCES_DEFAULT_PASSWORD: "${PANEL_DB_USER_PASSWORD}"
+    volumes:
+      - ./data/gpg:/etc/passbolt/gpg
+      - ./data/jwt:/etc/passbolt/jwt
+    command:
+      - /usr/bin/wait-for.sh
+      - -t
+      - "0"
+      - "${PANEL_DB_HOST}:${PANEL_DB_PORT}"
+      - --
+      - /docker-entrypoint.sh
+    labels:
+      createdBy: "Apps"
+networks:
+  1panel-network:
+    external: true
