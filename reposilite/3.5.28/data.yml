@@ -1,0 +1,50 @@
+additionalProperties:
+  formFields:
+    - default: 8080
+      edit: true
+      envKey: PANEL_APP_PORT_HTTP
+      labelEn: Port
+      labelZh: 端口
+      label:
+        en: Port
+        zh: 端口
+        ko: 포트
+      required: true
+      rule: paramPort
+      type: number
+    - default: 128M
+      edit: true
+      envKey: REPOSILITE_MEMORY
+      labelEn: "Max heap memory (e.g. 64M, 128M, 512M)"
+      labelZh: "最大堆内存 (例如 64M, 128M, 512M)"
+      label:
+        en: "Max heap memory (e.g. 64M, 128M, 512M)"
+        zh: "最大堆内存 (例如 64M, 128M, 512M)"
+        ko: "최대 힙 메모리 (예: 64M, 128M, 512M)"
+      required: true
+      type: text
+    - default: admin
+      edit: true
+      envKey: REPOSILITE_ADMIN_NAME
+      labelEn: Initial admin token name
+      labelZh: 初始管理员令牌名称
+      label:
+        en: Initial admin token name
+        zh: 初始管理员令牌名称
+        ko: 초기 관리자 토큰 이름
+      required: true
+      rule: paramCommon
+      type: text
+    - default: ""
+      edit: true
+      envKey: REPOSILITE_ADMIN_SECRET
+      labelEn: Initial admin token secret
+      labelZh: 初始管理员令牌密钥
+      label:
+        en: Initial admin token secret
+        zh: 初始管理员令牌密钥
+        ko: 초기 관리자 토큰 비밀번호
+      random: true
+      required: true
+      rule: paramComplexity
+      type: password

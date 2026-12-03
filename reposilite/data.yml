@@ -1,0 +1,26 @@
+name: Reposilite
+tags:
+  - 开发工具
+title: 轻量级 Maven 仓库管理器
+description: 轻量级 Maven 仓库管理器，Nexus / Artifactory 的替代方案
+additionalProperties:
+  key: reposilite
+  name: Reposilite
+  tags:
+    - DevTool
+  shortDescZh: 轻量级 Maven 仓库管理器
+  shortDescEn: Lightweight Maven repository manager
+  description:
+    en: Lightweight and easy-to-use repository manager for Maven-based artifacts in the JVM ecosystem
+    zh: 轻量级、易用的 JVM 生态 Maven 制品仓库管理器
+    ko: JVM 생태계용 가볍고 사용하기 쉬운 Maven 저장소 관리자
+  type: tool
+  crossVersionUpdate: true
+  limit: 0
+  recommend: 0
+  website: https://reposilite.com
+  github: https://github.com/dzikoysk/reposilite
+  document: https://reposilite.com/guide/about
+  architectures:
+    - amd64
+    - arm64

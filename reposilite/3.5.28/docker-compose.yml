@@ -1,0 +1,20 @@
+services:
+  reposilite:
+    image: dzikoysk/reposilite:3.5.28
+    container_name: ${CONTAINER_NAME}
+    restart: always
+    networks:
+      - 1panel-network
+    ports:
+      - "${PANEL_APP_PORT_HTTP}:8080"
+    volumes:
+      - ./data:/app/data
+    environment:
+      - JAVA_OPTS=-Xmx${REPOSILITE_MEMORY}
+      - REPOSILITE_OPTS=--token ${REPOSILITE_ADMIN_NAME}:${REPOSILITE_ADMIN_SECRET}
+    labels:
+      createdBy: "Apps"
+
+networks:
+  1panel-network:
+    external: true
