@@ -1,0 +1,136 @@
+additionalProperties:
+    formFields:
+        - default: 40080
+          edit: true
+          envKey: PANEL_APP_PORT_HTTP
+          labelEn: Web Port
+          labelZh: Web 端口
+          label:
+            en: Web Port
+            ja: Web ポート
+            ko: 웹 포트
+            zh-Hant: Web 埠
+            zh: Web 端口
+          required: true
+          rule: paramPort
+          type: number
+        - default: 25
+          edit: true
+          envKey: PANEL_APP_PORT_SMTP
+          labelEn: SMTP Port
+          labelZh: SMTP 端口
+          label:
+            en: SMTP Port
+            ja: SMTP ポート
+            ko: SMTP 포트
+            zh-Hant: SMTP 埠
+            zh: SMTP 端口
+          description:
+            en: Must be 25 to receive email on your own domain. Change it if port 25 is already in use and you do not need private email domains
+            ja: 独自ドメインでメールを受信するには 25 のままにしてください。不要で 25 が使用中なら変更できます
+            ko: 내 도메인으로 메일을 받으려면 25 그대로 두세요. 개인 도메인 메일이 필요 없고 25가 이미 사용 중이면 다른 포트로 바꿔도 됩니다
+            zh-Hant: 使用自有網域收信時必須為 25；若不需要且 25 已被占用，可改為其他埠
+            zh: 使用自有域名收信时必须为 25；若不需要且 25 已被占用，可改为其他端口
+          required: true
+          rule: paramPort
+          type: number
+        - default: 587
+          edit: true
+          envKey: PANEL_APP_PORT_SMTP_TLS
+          labelEn: SMTP TLS Port
+          labelZh: SMTP TLS 端口
+          label:
+            en: SMTP TLS Port
+            ja: SMTP TLS ポート
+            ko: SMTP TLS 포트
+            zh-Hant: SMTP TLS 埠
+            zh: SMTP TLS 端口
+          required: true
+          rule: paramPort
+          type: number
+        - default: "true"
+          edit: true
+          envKey: PUBLIC_REGISTRATION_ENABLED
+          labelEn: Public Registration
+          labelZh: 允许公开注册
+          label:
+            en: Public Registration
+            ja: 一般登録を許可
+            ko: 공개 회원가입 허용
+            zh-Hant: 允許公開註冊
+            zh: 允许公开注册
+          description:
+            en: Create your own account first, then disable this. Invites still work from the admin panel
+            ja: 先に自分のアカウントを作成してから無効にしてください。管理画面の招待リンクは引き続き使えます
+            ko: 먼저 내 계정을 만든 뒤 끄는 것을 권장합니다. 꺼도 관리자 패널의 초대 링크로는 가입할 수 있습니다
+            zh-Hant: 建議先建立自己的帳號再關閉；關閉後仍可透過管理後台的邀請連結註冊
+            zh: 建议先创建自己的账号再关闭；关闭后仍可通过管理后台的邀请链接注册
+          required: true
+          type: select
+          values:
+            - label: "Enabled"
+              value: "true"
+            - label: "Disabled"
+              value: "false"
+        - default: ""
+          edit: true
+          envKey: PRIVATE_EMAIL_DOMAINS
+          labelEn: Private Email Domains
+          labelZh: 私有邮箱域名
+          label:
+            en: Private Email Domains
+            ja: プライベートメールドメイン
+            ko: 개인 이메일 도메인
+            zh-Hant: 私有郵箱網域
+            zh: 私有邮箱域名
+          description:
+            en: Comma separated, e.g. example.com,mail.example.org. Leave empty to use public SpamOK domains. Requires MX DNS records
+            ja: カンマ区切り（例 example.com,mail.example.org）。空欄なら公開ドメイン(SpamOK)を使用。MX レコードの設定が必要です
+            ko: 쉼표로 구분 (예 example.com,mail.example.org). 비워 두면 공용 도메인(SpamOK)을 사용합니다. MX DNS 레코드 설정이 필요합니다
+            zh-Hant: 以逗號分隔，例如 example.com,mail.example.org。留空則使用公共網域(SpamOK)，需要設定 MX 紀錄
+            zh: 以逗号分隔，例如 example.com,mail.example.org。留空则使用公共域名(SpamOK)，需要配置 MX 记录
+          required: false
+          type: text
+        - default: ""
+          edit: true
+          envKey: SMTP_ADVERTISED_HOSTNAME
+          labelEn: SMTP Hostname
+          labelZh: SMTP 主机名
+          label:
+            en: SMTP Hostname
+            ja: SMTP ホスト名
+            ko: SMTP 호스트 이름
+            zh-Hant: SMTP 主機名稱
+            zh: SMTP 主机名
+          description:
+            en: Optional, e.g. mail.example.com (should match your PTR record). Empty means "aliasvault"
+            ja: 任意。例 mail.example.com（PTR と一致させるのが理想）。空欄は "aliasvault"
+            ko: 선택 사항. 예 mail.example.com (PTR 레코드와 일치 권장). 비우면 "aliasvault"
+            zh-Hant: 選填，例如 mail.example.com（建議與 PTR 一致）。留空為 "aliasvault"
+            zh: 选填，例如 mail.example.com（建议与 PTR 一致）。留空为 "aliasvault"
+          required: false
+          type: text
+        - default: "true"
+          edit: true
+          envKey: IP_LOGGING_ENABLED
+          labelEn: IP Logging
+          labelZh: 记录登录 IP
+          label:
+            en: IP Logging
+            ja: ログイン IP の記録
+            ko: 로그인 IP 기록
+            zh-Hant: 記錄登入 IP
+            zh: 记录登录 IP
+          description:
+            en: The last octet is always anonymized
+            ja: 最後のオクテットは常に匿名化されます
+            ko: 마지막 자리는 항상 익명 처리됩니다
+            zh-Hant: 最後一段始終會被匿名化
+            zh: 最后一段始终会被匿名化
+          required: true
+          type: select
+          values:
+            - label: "Enabled"
+              value: "true"
+            - label: "Disabled"
+              value: "false"

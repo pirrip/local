@@ -1,0 +1,27 @@
+services:
+  aliasvault:
+    container_name: ${CONTAINER_NAME}
+    image: ghcr.io/aliasvault/aliasvault:0.32.0
+    restart: always
+    networks:
+      - 1panel-network
+    ports:
+      - "${PANEL_APP_PORT_HTTP}:80"
+      - "${PANEL_APP_PORT_SMTP}:25"
+      - "${PANEL_APP_PORT_SMTP_TLS}:587"
+    volumes:
+      - ./data/database:/database
+      - ./data/logs:/logs
+      - ./data/secrets:/secrets
+      - ./data/certificates:/certificates
+    environment:
+      FORCE_HTTPS_REDIRECT: "false"
+      PUBLIC_REGISTRATION_ENABLED: "${PUBLIC_REGISTRATION_ENABLED}"
+      PRIVATE_EMAIL_DOMAINS: "${PRIVATE_EMAIL_DOMAINS}"
+      SMTP_ADVERTISED_HOSTNAME: "${SMTP_ADVERTISED_HOSTNAME}"
+      IP_LOGGING_ENABLED: "${IP_LOGGING_ENABLED}"
+    labels:
+      createdBy: "Apps"
+networks:
+  1panel-network:
+    external: true

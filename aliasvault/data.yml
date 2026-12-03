@@ -1,0 +1,29 @@
+name: AliasVault
+tags:
+    - 实用工具
+title: 开源的密码与邮箱别名管理器
+description: 开源的密码与邮箱别名管理器
+additionalProperties:
+    key: aliasvault
+    name: AliasVault
+    tags:
+        - Tool
+    shortDescZh: 开源的密码与邮箱别名管理器
+    shortDescEn: Open source password and email alias manager
+    description:
+        en: End-to-end encrypted, self-hosted password and email alias manager
+        ja: エンドツーエンド暗号化のセルフホスト型パスワード・メールエイリアス管理ツール
+        ko: 종단간 암호화를 지원하는 셀프호스팅 비밀번호 및 이메일 별칭 관리자
+        zh-Hant: 端到端加密的自託管密碼與郵箱別名管理器
+        zh: 端到端加密的自托管密码与邮箱别名管理器
+    type: website
+    crossVersionUpdate: true
+    limit: 0
+    recommend: 0
+    batchInstallSupport: false
+    website: https://www.aliasvault.com/
+    github: https://github.com/aliasvault/aliasvault
+    document: https://docs.aliasvault.com/
+    architectures:
+      - amd64
+      - arm64
