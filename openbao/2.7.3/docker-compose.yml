@@ -1,0 +1,28 @@
+services:
+  openbao:
+    image: openbao/openbao:2.7.3
+    container_name: ${CONTAINER_NAME}
+    # Start as root so the entrypoint can chown the bind-mounted dirs,
+    # then it drops to the openbao user (su-exec) to run the server
+    user: "0:0"
+    restart: always
+    networks:
+      - 1panel-network
+    ports:
+      - ${HOST_IP}:${PANEL_APP_PORT_HTTP}:8200
+    cap_add:
+      - IPC_LOCK
+    environment:
+      BAO_ADDR: http://127.0.0.1:8200
+      TZ: ${TIME_ZONE}
+    volumes:
+      - ./config:/openbao/config
+      - ./data:/openbao/file
+      - ./logs:/openbao/logs
+    command: server
+    labels:
+      createdBy: "Apps"
+
+networks:
+  1panel-network:
+    external: true
