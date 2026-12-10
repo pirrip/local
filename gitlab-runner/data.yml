@@ -1,0 +1,28 @@
+name: GitLab Runner
+tags:
+  - 开发工具
+  - DevOps
+title: GitLab CI/CD 作业执行器
+description: GitLab CI/CD 作业执行器 (Docker executor)
+additionalProperties:
+  key: gitlab-runner
+  name: GitLab Runner
+  tags:
+    - DevTool
+    - DevOps
+  shortDescZh: GitLab CI/CD 作业执行器
+  shortDescEn: Runs GitLab CI/CD jobs
+  description:
+    en: GitLab Runner picks up CI/CD jobs from a GitLab instance and runs them in Docker containers. Keep its major.minor version in step with your GitLab.
+    zh: GitLab Runner 从 GitLab 实例获取 CI/CD 作业并在 Docker 容器中执行。请保持其主次版本与 GitLab 一致。
+    ko: GitLab Runner는 GitLab 인스턴스에서 CI/CD 작업을 받아 Docker 컨테이너에서 실행합니다. 버전(major.minor)을 GitLab과 맞춰 사용하세요.
+  type: tool
+  crossVersionUpdate: true
+  limit: 0
+  recommend: 0
+  website: https://docs.gitlab.com/runner/
+  github: https://gitlab.com/gitlab-org/gitlab-runner
+  document: https://docs.gitlab.com/runner/install/docker/
+  architectures:
+    - amd64
+    - arm64

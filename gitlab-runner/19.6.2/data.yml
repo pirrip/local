@@ -1,0 +1,85 @@
+additionalProperties:
+  formFields:
+    - default: ""
+      edit: false
+      envKey: GITLAB_URL
+      labelEn: "GitLab URL (e.g. http://1Panel-gitlab-xxxx or http://SERVER_IP:10103)"
+      labelZh: "GitLab 地址 (例如 http://1Panel-gitlab-xxxx 或 http://SERVER_IP:10103)"
+      label:
+        en: "GitLab URL (e.g. http://1Panel-gitlab-xxxx or http://SERVER_IP:10103)"
+        zh: "GitLab 地址 (例如 http://1Panel-gitlab-xxxx 或 http://SERVER_IP:10103)"
+        ko: "GitLab 주소 (예: http://1Panel-gitlab-xxxx 또는 http://서버IP:10103)"
+      required: true
+      type: text
+    - default: ""
+      edit: false
+      envKey: GITLAB_CLONE_URL
+      labelEn: "Clone URL override (optional, used when GitLab external_url is unreachable from jobs)"
+      labelZh: "克隆地址覆盖 (可选，作业无法访问 GitLab external_url 时使用)"
+      label:
+        en: "Clone URL override (optional, used when GitLab external_url is unreachable from jobs)"
+        zh: "克隆地址覆盖 (可选，作业无法访问 GitLab external_url 时使用)"
+        ko: "Clone URL 재정의 (선택, 작업 컨테이너에서 GitLab external_url에 접근할 수 없을 때)"
+      required: false
+      type: text
+    - default: ""
+      edit: false
+      envKey: RUNNER_TOKEN
+      labelEn: "Runner authentication token (glrt-...)"
+      labelZh: "Runner 认证令牌 (glrt-...)"
+      label:
+        en: "Runner authentication token (glrt-...)"
+        zh: "Runner 认证令牌 (glrt-...)"
+        ko: "러너 인증 토큰 (glrt-...)"
+      required: true
+      type: password
+    - default: 1panel-runner
+      edit: false
+      envKey: RUNNER_NAME
+      labelEn: Runner name
+      labelZh: Runner 名称
+      label:
+        en: Runner name
+        zh: Runner 名称
+        ko: 러너 이름
+      required: true
+      rule: paramCommon
+      type: text
+    - default: alpine:latest
+      edit: false
+      envKey: RUNNER_DEFAULT_IMAGE
+      labelEn: Default job image
+      labelZh: 默认作业镜像
+      label:
+        en: Default job image
+        zh: 默认作业镜像
+        ko: 기본 작업 이미지
+      required: true
+      type: text
+    - default: 2
+      edit: false
+      envKey: RUNNER_CONCURRENT
+      labelEn: Max concurrent jobs
+      labelZh: 最大并发作业数
+      label:
+        en: Max concurrent jobs
+        zh: 最大并发作业数
+        ko: 최대 동시 작업 수
+      required: true
+      type: number
+    - default: "false"
+      edit: false
+      envKey: RUNNER_PRIVILEGED
+      labelEn: Privileged job containers (needed for Docker-in-Docker)
+      labelZh: 特权作业容器 (Docker-in-Docker 需要)
+      label:
+        en: Privileged job containers (needed for Docker-in-Docker)
+        zh: 特权作业容器 (Docker-in-Docker 需要)
+        ko: 작업 컨테이너 privileged 모드 (Docker-in-Docker 사용 시 필요)
+      required: true
+      type: select
+      values:
+        - label: "false"
+          value: "false"
+        - label: "true"
+          value: "true"
