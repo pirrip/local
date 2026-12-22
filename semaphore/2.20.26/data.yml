@@ -1,0 +1,57 @@
+additionalProperties:
+  formFields:
+    - default: 3000
+      edit: true
+      envKey: PANEL_APP_PORT_HTTP
+      labelEn: Port
+      labelZh: 端口
+      label:
+        en: Port
+        ko: 포트
+        zh: 端口
+      required: true
+      rule: paramPort
+      type: number
+    - default: admin
+      envKey: SEMAPHORE_ADMIN
+      labelEn: Admin username
+      labelZh: 管理员用户名
+      label:
+        en: Admin username
+        ko: 관리자 아이디
+        zh: 管理员用户名
+      required: true
+      rule: paramCommon
+      type: text
+    - default: ""
+      envKey: SEMAPHORE_ADMIN_PASSWORD
+      labelEn: Admin password
+      labelZh: 管理员密码
+      label:
+        en: Admin password
+        ko: 관리자 비밀번호
+        zh: 管理员密码
+      random: true
+      required: true
+      type: password
+    - default: admin@localhost
+      envKey: SEMAPHORE_ADMIN_EMAIL
+      labelEn: Admin email
+      labelZh: 管理员邮箱
+      label:
+        en: Admin email
+        ko: 관리자 이메일
+        zh: 管理员邮箱
+      required: true
+      type: text
+    - default: Asia/Seoul
+      edit: true
+      envKey: TZ
+      labelEn: Time zone
+      labelZh: 时区
+      label:
+        en: Time zone
+        ko: 시간대
+        zh: 时区
+      required: true
+      type: text

@@ -1,0 +1,29 @@
+name: Semaphore UI
+tags:
+    - DevOps
+title: Ansible·Terraform 웹 UI
+description: Ansible·Terraform·OpenTofu 작업을 웹에서 실행하고 관리하는 도구
+additionalProperties:
+    key: semaphore
+    name: Semaphore UI
+    tags:
+        - DevOps
+    shortDescZh: Ansible、Terraform 的现代化 Web UI
+    shortDescEn: Modern web UI for Ansible, Terraform and OpenTofu
+    description:
+        en: Modern web UI for Ansible, Terraform and OpenTofu
+        ko: Ansible, Terraform, OpenTofu를 위한 웹 UI
+        ja: Ansible、Terraform、OpenTofu 向けのモダンな Web UI
+        zh: Ansible、Terraform、OpenTofu 的现代化 Web UI
+        zh-hant: Ansible、Terraform、OpenTofu 的現代化 Web UI
+    type: website
+    crossVersionUpdate: true
+    limit: 0
+    recommend: 0
+    batchInstallSupport: false
+    website: https://semaphoreui.com/
+    github: https://github.com/semaphoreui/semaphore
+    document: https://docs.semaphoreui.com/
+    architectures:
+      - amd64
+      - arm64

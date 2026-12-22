@@ -1,0 +1,27 @@
+services:
+  semaphore:
+    image: semaphoreui/semaphore:v2.20.26
+    container_name: ${CONTAINER_NAME}
+    restart: always
+    networks:
+      - 1panel-network
+    ports:
+      - ${PANEL_APP_PORT_HTTP}:3000
+    environment:
+      TZ: ${TZ}
+      SEMAPHORE_DB_DIALECT: sqlite
+      SEMAPHORE_ADMIN: ${SEMAPHORE_ADMIN}
+      SEMAPHORE_ADMIN_NAME: ${SEMAPHORE_ADMIN}
+      SEMAPHORE_ADMIN_EMAIL: ${SEMAPHORE_ADMIN_EMAIL}
+      SEMAPHORE_ADMIN_PASSWORD: ${SEMAPHORE_ADMIN_PASSWORD}
+      # 접속 키 암호화 키: 설치 시 init.sh가 생성해 파일로 보관 (재설정·파라미터 수정에도 유지)
+      SEMAPHORE_ACCESS_KEY_ENCRYPTION_FILE: /run/secrets/access_key_encryption
+    volumes:
+      - ./data/config:/etc/semaphore
+      - ./data/db:/var/lib/semaphore
+      - ./data/secrets/access_key_encryption:/run/secrets/access_key_encryption:ro
+    labels:
+      createdBy: "Apps"
+networks:
+  1panel-network:
+    external: true
